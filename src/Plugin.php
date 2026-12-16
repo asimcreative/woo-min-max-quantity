@@ -38,6 +38,10 @@ final class Plugin {
 			add_action( 'admin_notices', array( __CLASS__, 'missing_woocommerce_notice' ) );
 			return;
 		}
+
+		$rules = new RuleRepository();
+
+		( new Frontend( $rules ) )->register();
 	}
 
 	/**
