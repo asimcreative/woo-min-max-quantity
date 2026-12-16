@@ -18,19 +18,19 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Settings {
 
-	const GLOBAL_MIN       = 'wmmq_global_min';
-	const GLOBAL_MAX       = 'wmmq_global_max';
-	const GLOBAL_STEP      = 'wmmq_global_step';
-	const MIN_ORDER_VALUE  = 'wmmq_min_order_value';
-	const MAX_ORDER_VALUE  = 'wmmq_max_order_value';
-	const ORDER_VALUE_TAX  = 'wmmq_order_value_tax';
-	const MIN_ORDER_ITEMS  = 'wmmq_min_order_items';
-	const MAX_ORDER_ITEMS  = 'wmmq_max_order_items';
-	const META_MIN         = '_wmmq_min';
-	const META_MAX         = '_wmmq_max';
-	const META_STEP        = '_wmmq_step';
-	const META_EXCLUDE     = '_wmmq_exclude_global';
-	const META_COMBINE     = '_wmmq_combine_variations';
+	const GLOBAL_MIN      = 'wmmq_global_min';
+	const GLOBAL_MAX      = 'wmmq_global_max';
+	const GLOBAL_STEP     = 'wmmq_global_step';
+	const MIN_ORDER_VALUE = 'wmmq_min_order_value';
+	const MAX_ORDER_VALUE = 'wmmq_max_order_value';
+	const ORDER_VALUE_TAX = 'wmmq_order_value_tax';
+	const MIN_ORDER_ITEMS = 'wmmq_min_order_items';
+	const MAX_ORDER_ITEMS = 'wmmq_max_order_items';
+	const META_MIN        = '_wmmq_min';
+	const META_MAX        = '_wmmq_max';
+	const META_STEP       = '_wmmq_step';
+	const META_EXCLUDE    = '_wmmq_exclude_global';
+	const META_COMBINE    = '_wmmq_combine_variations';
 
 	/**
 	 * Every option the plugin stores, with its default.

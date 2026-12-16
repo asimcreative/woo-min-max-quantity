@@ -112,8 +112,8 @@ final class Frontend {
 			$data['max_qty'] = $stock_max > 0 ? min( $stock_max, $rule->max() ) : $rule->max();
 		}
 		if ( ! $info['combined'] ) {
-			$min_qty          = isset( $data['min_qty'] ) && is_numeric( $data['min_qty'] ) ? (int) $data['min_qty'] : 1;
-			$data['min_qty']  = max( $min_qty, $rule->min() );
+			$min_qty           = isset( $data['min_qty'] ) && is_numeric( $data['min_qty'] ) ? (int) $data['min_qty'] : 1;
+			$data['min_qty']   = max( $min_qty, $rule->min() );
 			$data['wmmq_step'] = $rule->step() > 1 ? $rule->step() : 1;
 			if ( isset( $data['max_qty'] ) && is_numeric( $data['max_qty'] ) && (int) $data['max_qty'] > 0 && $data['min_qty'] > (int) $data['max_qty'] ) {
 				$data['min_qty'] = (int) $data['max_qty'];
