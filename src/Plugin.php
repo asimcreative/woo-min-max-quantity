@@ -42,6 +42,7 @@ final class Plugin {
 		$rules = new RuleRepository();
 
 		( new Frontend( $rules ) )->register();
+		( new Validation( $rules ) )->register();
 	}
 
 	/**
