@@ -43,6 +43,7 @@ final class Validation {
 	public function register() {
 		add_filter( 'woocommerce_add_to_cart_validation', array( $this, 'validate_add_to_cart' ), 20, 4 );
 		add_filter( 'woocommerce_update_cart_validation', array( $this, 'validate_cart_update' ), 20, 4 );
+		add_action( 'woocommerce_check_cart_items', array( $this, 'validate_cart' ) );
 	}
 
 	/**
@@ -78,7 +79,7 @@ final class Validation {
 		$violations = QuantityValidator::violations( $total, $info['rule'], ! $info['combined'], ! $info['combined'] );
 
 		foreach ( $violations as $violation ) {
-			wc_add_notice( Messages::quantity( $violation, $info['name'], $in_cart ), 'error' );
+			wc_add_notice( Messages::quantity( $violation, $info['name'], $in_cart, true ), 'error' );
 		}
 
 		return $violations ? false : $passed;
@@ -111,5 +112,54 @@ final class Validation {
 		}
 
 		return $violations ? false : $passed;
+	}
+
+	/**
+	 * Check the whole cart. Runs on the cart and checkout pages, while the
+	 * order is being placed, and in the Store API used by the cart and
+	 * checkout blocks. Error notices here block checkout.
+	 *
+	 * @return void
+	 */
+	public function validate_cart() {
+		if ( ! function_exists( 'WC' ) || ! WC()->cart || WC()->cart->is_empty() ) {
+			return;
+		}
+
+		foreach ( CartValidator::line_violations( array_values( $this->rules->cart_lines() ) ) as $violation ) {
+			wc_add_notice( Messages::quantity( $violation, $violation['name'], $violation['qty'] ), 'error' );
+		}
+
+		$violations = CartValidator::order_violations(
+			$this->order_value(),
+			WC()->cart->get_cart_contents_count(),
+			$this->rules->order_limits()
+		);
+		foreach ( $violations as $violation ) {
+			wc_add_notice( Messages::order( $violation ), 'error' );
+		}
+	}
+
+	/**
+	 * Order value used for the minimum / maximum order amount: the cart
+	 * subtotal before coupons and shipping, with or without tax.
+	 *
+	 * @return float
+	 */
+	private function order_value() {
+		$cart  = WC()->cart;
+		$value = (float) $cart->get_subtotal();
+		if ( 'incl' === Settings::sanitize_tax_basis( get_option( Settings::ORDER_VALUE_TAX, 'excl' ) ) ) {
+			$value += (float) $cart->get_subtotal_tax();
+		}
+
+		/**
+		 * Filter the order value compared with the minimum and maximum order
+		 * amount (for example to subtract discounts).
+		 *
+		 * @param float    $value Cart subtotal.
+		 * @param \WC_Cart $cart  Cart.
+		 */
+		return (float) apply_filters( 'wmmq_order_value', $value, $cart );
 	}
 }

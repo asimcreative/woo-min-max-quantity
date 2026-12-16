@@ -22,10 +22,11 @@ final class Messages {
 	 *
 	 * @param array  $violation Violation with code and limit.
 	 * @param string $name      Product name (plain text).
-	 * @param int    $in_cart   Quantity already in the cart, for add-to-cart notices; -1 to omit.
+	 * @param int    $in_cart   Quantity in the cart; -1 to omit.
+	 * @param bool   $adding    Whether the shopper is adding to the cart (changes the wording).
 	 * @return string HTML.
 	 */
-	public static function quantity( array $violation, $name, $in_cart = -1 ) {
+	public static function quantity( array $violation, $name, $in_cart = -1, $adding = false ) {
 		$product = '<strong>' . esc_html( $name ) . '</strong>';
 		$limit   = (int) $violation['limit'];
 
@@ -47,8 +48,12 @@ final class Messages {
 		}
 
 		if ( '' !== $message && $in_cart > 0 ) {
-			/* translators: %d: quantity already in the cart. */
-			$message .= ' ' . sprintf( _n( 'You already have %d in your cart.', 'You already have %d in your cart.', $in_cart, 'woo-min-max-quantity' ), $in_cart );
+			$message .= ' ' . ( $adding
+				/* translators: %d: quantity already in the cart. */
+				? sprintf( _n( 'You already have %d in your cart.', 'You already have %d in your cart.', $in_cart, 'woo-min-max-quantity' ), $in_cart )
+				/* translators: %d: quantity in the cart. */
+				: sprintf( _n( 'Your cart has %d.', 'Your cart has %d.', $in_cart, 'woo-min-max-quantity' ), $in_cart )
+			);
 		}
 
 		/**
