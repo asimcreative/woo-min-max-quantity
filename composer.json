@@ -1,0 +1,50 @@
+{
+    "name": "asimcreative/woo-min-max-quantity",
+    "description": "Minimum, maximum and step (group of) quantity rules for WooCommerce: global, per product and per variation, plus cart-level order value and item limits.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://github.com/asimcreative/woo-min-max-quantity",
+    "keywords": [
+        "wordpress",
+        "wordpress-plugin",
+        "woocommerce",
+        "woocommerce-plugin",
+        "min-max-quantity",
+        "quantity-step",
+        "minimum-order"
+    ],
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpunit/phpunit": "^9.6",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimSaleem\\WooMinMaxQuantity\\": "src/",
+            "AsimSaleem\\WooMinMaxQuantity\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf"
+    },
+    "config": {
+        "platform": {
+            "php": "7.4.33"
+        },
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
