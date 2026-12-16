@@ -46,6 +46,8 @@ final class Plugin {
 
 		if ( is_admin() ) {
 			( new Admin\ProductFields( $rules ) )->register();
+			( new Admin\SettingsTab() )->register();
+			add_filter( 'plugin_action_links_' . plugin_basename( WMMQ_FILE ), array( __CLASS__, 'action_links' ) );
 		}
 	}
 
@@ -71,5 +73,23 @@ final class Plugin {
 			'<div class="notice notice-warning"><p>%s</p></div>',
 			esc_html__( 'Woo Min Max Quantity needs WooCommerce to be installed and active.', 'woo-min-max-quantity' )
 		);
+	}
+
+	/**
+	 * Add a "Settings" link on the Plugins screen.
+	 *
+	 * @param array $links Links.
+	 * @return array
+	 */
+	public static function action_links( $links ) {
+		array_unshift(
+			$links,
+			sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'admin.php?page=wc-settings&tab=' . Admin\SettingsTab::TAB ) ),
+				esc_html__( 'Settings', 'woo-min-max-quantity' )
+			)
+		);
+		return $links;
 	}
 }
