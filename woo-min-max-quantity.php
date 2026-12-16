@@ -48,14 +48,16 @@ spl_autoload_register(
 );
 
 /*
- * Declare compatibility with High-Performance Order Storage. The plugin never
- * reads or writes orders directly; it only works with products and the cart.
+ * Declare compatibility with High-Performance Order Storage (the plugin never
+ * reads or writes orders directly) and with the cart and checkout blocks
+ * (rules are enforced through hooks the Store API also runs).
  */
 add_action(
 	'before_woocommerce_init',
 	static function () {
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
 			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', WMMQ_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', WMMQ_FILE, true );
 		}
 	}
 );
