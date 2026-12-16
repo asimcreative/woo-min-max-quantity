@@ -43,6 +43,10 @@ final class Plugin {
 
 		( new Frontend( $rules ) )->register();
 		( new Validation( $rules ) )->register();
+
+		if ( is_admin() ) {
+			( new Admin\ProductFields( $rules ) )->register();
+		}
 	}
 
 	/**
