@@ -8,6 +8,8 @@ Quantity inputs only offer valid quantities, and the cart, checkout and Store AP
 
 [![CI](https://github.com/asimcreative/woo-min-max-quantity/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-min-max-quantity/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/) [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/) [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](#compatibility)
 
+![Product page on a local test store (WordPress 7.2, WooCommerce 11.3): adding 1 of a product with a minimum of 3 shows "The minimum quantity for Sample cotton dupatta is 3." and the quantity box starts at 3](docs/screenshot-minimum-quantity.png)
+
 Wholesale shops sell screws in boxes of 50, print shops have a minimum run, and limited drops cap each customer at two. The rules themselves are simple; the hard part is applying them everywhere a quantity can change: the product page, variation picker, shop-page buttons, the classic cart, the cart and checkout blocks, and the final checkout request. This plugin keeps the rules in a small, unit-tested engine and connects it to each of those places through WooCommerce's own hooks.
 
 ## Features
@@ -23,6 +25,12 @@ Wholesale shops sell screws in boxes of 50, print shops have a minimum run, and 
 - **Stock aware**: a rule never raises the maximum above available stock, and the minimum never exceeds it.
 - **Consistent rules**: a minimum that is not a multiple of the step is rounded up to one, a maximum is rounded down, and a maximum below the minimum gives way to the minimum.
 - **HPOS and cart/checkout blocks compatibility declared.** No external requests, no tracking.
+
+## Screenshots
+
+![WooCommerce, Settings, Min/Max Quantity tab with store-wide quantity rules and order limits](docs/screenshot-settings.png)
+
+Screenshots are from a local test store (WordPress 7.2, WooCommerce 11.3) with sample products and a test order.
 
 ## Requirements
 
