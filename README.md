@@ -1,13 +1,12 @@
-# Woo Min Max Quantity
+# Woo Min Max Quantity: minimum and maximum quantity rules for WooCommerce
 
-Minimum, maximum and "sold in groups of" quantity rules for WooCommerce, store-wide, per product and per variation, plus minimum / maximum order amount and item count. Quantity inputs only offer valid quantities, and the cart, checkout and Store API refuse anything else with a clear notice.
+Woo Min Max Quantity is a free, open-source WooCommerce plugin for store owners that sets minimum, maximum and "sold in groups of" quantity rules store-wide, per product and per variation, plus minimum / maximum order amount and item count. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
-[![CI](https://github.com/asimcreative/woo-min-max-quantity/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-min-max-quantity/actions/workflows/ci.yml)
-[![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
-[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
-[![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/)
-[![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/)
-[![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](#compatibility)
+Quantity inputs only offer valid quantities, and the cart, checkout and Store API refuse anything else with a clear notice.
+
+**Install:** download the [latest release zip](https://github.com/asimcreative/woo-min-max-quantity/releases/latest) and upload it under **Plugins → Add New → Upload Plugin**, or `git clone https://github.com/asimcreative/woo-min-max-quantity.git` into `wp-content/plugins`.
+
+[![CI](https://github.com/asimcreative/woo-min-max-quantity/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/woo-min-max-quantity/actions/workflows/ci.yml) [![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE) [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/) [![WordPress 6.4+](https://img.shields.io/badge/WordPress-6.4%2B-21759b.svg)](https://wordpress.org/) [![WooCommerce 8.0+](https://img.shields.io/badge/WooCommerce-8.0%2B-7f54b3.svg)](https://woocommerce.com/) [![HPOS compatible](https://img.shields.io/badge/HPOS-compatible-success.svg)](#compatibility)
 
 Wholesale shops sell screws in boxes of 50, print shops have a minimum run, and limited drops cap each customer at two. The rules themselves are simple; the hard part is applying them everywhere a quantity can change: the product page, variation picker, shop-page buttons, the classic cart, the cart and checkout blocks, and the final checkout request. This plugin keeps the rules in a small, unit-tested engine and connects it to each of those places through WooCommerce's own hooks.
 
@@ -113,20 +112,29 @@ WooCommerce hooks used: `woocommerce_quantity_input_args`, `woocommerce_loop_add
 
 ## FAQ
 
-**Can customers get around the rules by editing the quantity field?**
+### Is Woo Min Max Quantity free?
+
+Yes. It is free and open source under the GPL-2.0-or-later licence and makes no external requests.
+
+### Can customers get around the rules by editing the quantity field?
+
 No. The inputs are a convenience; every add to cart, cart update and checkout is validated on the server.
 
-**What happens to carts that were filled before I added a rule?**
+### What happens to carts that were filled before I added a rule?
+
 Nothing is changed automatically. The cart shows a notice for each line that breaks a rule, and checkout is blocked until the shopper fixes it.
 
-**Does the minimum order amount include shipping or coupons?**
+### Does the minimum order amount include shipping or coupons?
+
 No. It is the cart subtotal before coupons and shipping, with or without tax as you choose. Use the `wmmq_order_value` filter for anything else.
 
-**I set minimum 5 and "groups of" 6. What happens?**
+### I set minimum 5 and "groups of" 6. What happens?
+
 The minimum becomes 6, the first valid quantity. Likewise a maximum of 20 with groups of 6 becomes 18.
 
-**Does it work without WooCommerce?**
-No. Without WooCommerce it only shows an admin notice.
+### Does it work with the WooCommerce cart and checkout blocks?
+
+Yes. The Store API used by the blocks reads the same quantity limits and runs the same validation hooks, so the same rules and notices apply. Without WooCommerce active the plugin only shows an admin notice.
 
 ## Development
 

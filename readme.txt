@@ -57,21 +57,29 @@ No external requests, no tracking, no telemetry.
 
 == Frequently Asked Questions ==
 
-= Can customers bypass the rules by editing the quantity field? =
+= Is Woo Min Max Quantity free? =
 
-No. Every add to cart, cart update and checkout is validated on the server.
+Yes. It is free and open source under the GPL-2.0-or-later licence and makes no external requests.
+
+= Can customers get around the rules by editing the quantity field? =
+
+No. The inputs are a convenience; every add to cart, cart update and checkout is validated on the server.
+
+= What happens to carts that were filled before I added a rule? =
+
+Nothing is changed automatically. The cart shows a notice for each line that breaks a rule, and checkout is blocked until the shopper fixes it.
 
 = Does the minimum order amount include shipping or coupons? =
 
-No. It uses the cart subtotal before coupons and shipping. Developers can change this with the `wmmq_order_value` filter.
+No. It is the cart subtotal before coupons and shipping, with or without tax as you choose. Use the `wmmq_order_value` filter for anything else.
 
-= I set minimum 5 and groups of 6. What happens? =
+= I set minimum 5 and "groups of" 6. What happens? =
 
-The minimum becomes 6, the first valid quantity.
+The minimum becomes 6, the first valid quantity. Likewise a maximum of 20 with groups of 6 becomes 18.
 
-= Does it work with the cart and checkout blocks? =
+= Does it work with the WooCommerce cart and checkout blocks? =
 
-Yes. The Store API uses the same quantity limits and validation hooks.
+Yes. The Store API used by the blocks reads the same quantity limits and runs the same validation hooks, so the same rules and notices apply. Without WooCommerce active the plugin only shows an admin notice.
 
 == Changelog ==
 
