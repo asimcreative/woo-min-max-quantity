@@ -136,4 +136,24 @@ final class Settings {
 			'max_items' => Rule::to_limit( isset( $options[ self::MAX_ORDER_ITEMS ] ) ? $options[ self::MAX_ORDER_ITEMS ] : 0 ),
 		);
 	}
+
+	/**
+	 * Order limits that no cart can satisfy: a maximum set below its
+	 * minimum. With such settings every non-empty cart fails one check or
+	 * the other, so nobody can check out.
+	 *
+	 * @param array<string, mixed> $limits Limits as returned by order_limits().
+	 * @return string[] "value" and/or "items".
+	 */
+	public static function order_limit_conflicts( array $limits ) {
+		$conflicts = array();
+		foreach ( array( 'value', 'items' ) as $kind ) {
+			$min = isset( $limits[ 'min_' . $kind ] ) ? (float) $limits[ 'min_' . $kind ] : 0.0;
+			$max = isset( $limits[ 'max_' . $kind ] ) ? (float) $limits[ 'max_' . $kind ] : 0.0;
+			if ( $min > 0 && $max > 0 && $max < $min ) {
+				$conflicts[] = $kind;
+			}
+		}
+		return $conflicts;
+	}
 }
