@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Saving the settings tab now shows an error when the maximum order amount or maximum items in cart is set below its minimum, a combination that blocks every checkout.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

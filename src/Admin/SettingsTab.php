@@ -190,5 +190,17 @@ final class SettingsTab {
 	 */
 	public function save() {
 		woocommerce_update_options( $this->fields() );
+
+		$options = array();
+		foreach ( array( Settings::MIN_ORDER_VALUE, Settings::MAX_ORDER_VALUE, Settings::MIN_ORDER_ITEMS, Settings::MAX_ORDER_ITEMS ) as $name ) {
+			$options[ $name ] = get_option( $name, '' );
+		}
+		foreach ( Settings::order_limit_conflicts( Settings::order_limits( $options ) ) as $conflict ) {
+			\WC_Admin_Settings::add_error(
+				'value' === $conflict
+					? __( 'The maximum order amount is lower than the minimum order amount, so no cart can be checked out. Raise the maximum or clear one of the two fields.', 'woo-min-max-quantity' )
+					: __( 'The maximum items in cart is lower than the minimum items in cart, so no cart can be checked out. Raise the maximum or clear one of the two fields.', 'woo-min-max-quantity' )
+			);
+		}
 	}
 }

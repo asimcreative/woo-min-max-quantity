@@ -86,4 +86,32 @@ final class SettingsTest extends TestCase {
 		$this->assertCount( 8, Settings::option_defaults() );
 		$this->assertCount( 5, Settings::meta_keys() );
 	}
+
+	public function test_order_limit_conflicts() {
+		$this->assertSame( array(), Settings::order_limit_conflicts( Settings::order_limits( array() ) ) );
+		$this->assertSame(
+			array(),
+			Settings::order_limit_conflicts(
+				array(
+					'min_value' => 50.0,
+					'max_value' => 50.0,
+					'min_items' => 2,
+					'max_items' => 0,
+				)
+			)
+		);
+		$this->assertSame(
+			array( 'value', 'items' ),
+			Settings::order_limit_conflicts(
+				Settings::order_limits(
+					array(
+						Settings::MIN_ORDER_VALUE => '100',
+						Settings::MAX_ORDER_VALUE => '49.99',
+						Settings::MIN_ORDER_ITEMS => '5',
+						Settings::MAX_ORDER_ITEMS => '3',
+					)
+				)
+			)
+		);
+	}
 }
