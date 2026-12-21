@@ -28,6 +28,10 @@ final class InputArgs {
 	 * For lines counted as a combined group, the per-line minimum and step
 	 * are not applied (the group total is what matters); only the maximum is.
 	 *
+	 * On a grouped product page WooCommerce starts every child at an empty
+	 * quantity with a minimum of 0, so the shopper can skip it. Those inputs
+	 * stay optional: a minimum above 0 would put every child in the cart.
+	 *
 	 * @param array $args     Input args from WooCommerce.
 	 * @param Rule  $rule     Effective rule.
 	 * @param bool  $in_cart  Whether the input is on the cart page.
@@ -58,7 +62,13 @@ final class InputArgs {
 			$args['max_value'] = $current_max > 0 ? min( $current_max, $rule->max() ) : $rule->max();
 		}
 
-		if ( ! $combined ) {
+		$optional = 0 === $current_min && isset( $args['input_value'] ) && '' === $args['input_value'];
+
+		if ( $optional ) {
+			if ( ! $combined && $rule->step() > 1 ) {
+				$args['step'] = $rule->step();
+			}
+		} elseif ( ! $combined ) {
 			if ( $rule->min() > 0 ) {
 				$args['min_value'] = max( $current_min, $rule->min() );
 			}

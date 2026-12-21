@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Fixed
 
+- Grouped products: every child with a rule (or all of them, with a store-wide rule) started at its minimum quantity and could not be set to 0, so one click added all of them to the cart. Children now start empty again, as WooCommerce intends; the maximum and step still apply to the input, and the minimum is checked when adding to the cart.
 - Saving the settings tab now shows an error when the maximum order amount or maximum items in cart is set below its minimum, a combination that blocks every checkout.
 
 ## [1.0.0] - 2026-12-16
