@@ -3,7 +3,7 @@
  * Plugin Name:          Woo Min Max Quantity
  * Plugin URI:           https://github.com/asimcreative/woo-min-max-quantity
  * Description:          Minimum, maximum and step (group of) quantity rules for WooCommerce, globally, per product and per variation, plus cart-level order value and item count limits with clear notices.
- * Version:              1.0.0
+ * Version:              1.0.1
  * Requires at least:    6.4
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -25,7 +25,7 @@ if ( defined( 'WMMQ_VERSION' ) ) {
 	return;
 }
 
-define( 'WMMQ_VERSION', '1.0.0' );
+define( 'WMMQ_VERSION', '1.0.1' );
 define( 'WMMQ_FILE', __FILE__ );
 define( 'WMMQ_DIR', __DIR__ . '/' );
 

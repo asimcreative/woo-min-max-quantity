@@ -7,7 +7,7 @@ Requires PHP: 7.4
 Requires Plugins: woocommerce
 WC requires at least: 8.0
 WC tested up to: 11.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,10 +83,18 @@ Yes. The Store API used by the blocks reads the same quantity limits and runs th
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: Order amounts typed with lakh grouping (`1,00,000`) or with a point for thousands and a comma for decimals (`1.250,50`) were saved as empty, which switched the limit off without a message. Both are now read correctly.
+* Fix: Grouped products: every child with a rule (or all of them, with a store-wide rule) started at its minimum quantity and could not be set to 0, so one click added all of them to the cart. Children now start empty again, as WooCommerce intends; the maximum and step still apply to the input, and the minimum is checked when adding to the cart.
+* Fix: Saving the settings tab now shows an error when the maximum order amount or maximum items in cart is set below its minimum, a combination that blocks every checkout.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Bug fixes, see the changelog.
 
 = 1.0.0 =
 Initial release.
