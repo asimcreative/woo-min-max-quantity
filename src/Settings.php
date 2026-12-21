@@ -73,7 +73,8 @@ final class Settings {
 
 	/**
 	 * Money amount for storage: "" when not set, otherwise a non-negative
-	 * decimal string with "." as separator. Accepts "," as decimal separator.
+	 * decimal string with "." as separator. Accepts "," as decimal separator
+	 * and the usual thousands grouping, including lakh and crore (1,00,000).
 	 *
 	 * @param mixed $value Raw value.
 	 * @return string
@@ -85,6 +86,10 @@ final class Settings {
 		$value = trim( str_replace( array( ' ', "\xc2\xa0" ), '', (string) $value ) );
 		if ( preg_match( '/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/', $value ) ) {
 			$value = str_replace( ',', '', $value ); // 1,250.50
+		} elseif ( preg_match( '/^\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?$/', $value ) ) {
+			$value = str_replace( ',', '', $value ); // 1,00,000
+		} elseif ( preg_match( '/^\d{1,3}(?:\.\d{3})+,\d+$/', $value ) ) {
+			$value = str_replace( array( '.', ',' ), array( '', '.' ), $value ); // 1.250,50
 		} elseif ( preg_match( '/^\d+,\d+$/', $value ) ) {
 			$value = str_replace( ',', '.', $value ); // 49,99
 		}
