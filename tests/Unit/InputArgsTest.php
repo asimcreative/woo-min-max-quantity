@@ -27,6 +27,29 @@ final class InputArgsTest extends TestCase {
 		);
 	}
 
+	public function test_grouped_product_children_can_be_left_out() {
+		// What the grouped product template passes for each child.
+		$child = array(
+			'input_name'  => 'quantity[42]',
+			'input_value' => '',
+			'min_value'   => 0,
+			'max_value'   => 40,
+			'step'        => 1,
+			'placeholder' => '0',
+		);
+
+		$args = InputArgs::apply( $child, new Rule( 6, 24, 6 ) );
+		$this->assertSame( '', $args['input_value'] );
+		$this->assertSame( 0, $args['min_value'] );
+		$this->assertSame( 24, $args['max_value'] );
+		$this->assertSame( 6, $args['step'] );
+
+		// A maximum alone must not preselect one of every child either.
+		$args = InputArgs::apply( $child, new Rule( 0, 10 ) );
+		$this->assertSame( '', $args['input_value'] );
+		$this->assertSame( 0, $args['min_value'] );
+	}
+
 	public function test_empty_rule_leaves_args_untouched() {
 		$this->assertSame( self::product_args(), InputArgs::apply( self::product_args(), new Rule() ) );
 	}
